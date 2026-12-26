@@ -54,8 +54,9 @@ app.post("/webhook", async (req, res) => {
         });
 
         const replyText = response.text || "Sorry, I couldn't process that right now.";
+        const whatsappUrl = "https://" + "https://facebook.com" + PHONE_NUMBER_ID + "/messages";
 
-        await fetch(`https://facebook.com{PHONE_NUMBER_ID}/messages`, {
+        await fetch(whatsappUrl, {
           method: "POST",
           headers: {
             Authorization: `Bearer ${WHATSAPP_TOKEN}`,
@@ -84,3 +85,4 @@ app.get("/", (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
+
