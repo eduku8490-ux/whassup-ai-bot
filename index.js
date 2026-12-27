@@ -55,7 +55,8 @@ app.post("/webhook", async (req, res) => {
         });
 
         const replyText = response.text || "Sorry, I couldn't process that right now.";
-        const whatsappUrl = `https://facebook.com{PHONE_NUMBER_ID}/messages`;
+        const whatsappUrl = `https://graph.facebook.com/v21.0/${PHONE_NUMBER_ID}/messages`;
+        
         
 
         await fetch(whatsappUrl, {
